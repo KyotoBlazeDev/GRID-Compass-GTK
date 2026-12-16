@@ -125,6 +125,32 @@ checkbutton > check:checked, checkbutton > radio:checked {
 spinbutton { border: 1px solid @amber; padding: 0; }
 spinbutton > text { color: inherit; caret-color: @amber; padding: 0 6px; }
 dropdown button arrow, dropdown button label { color: inherit; }
+
+/* Native hover rules for these nodes are more specific than the shared rules. */
+dropdown > button > box > stack > row.activatable:hover {
+  background: transparent;
+  color: inherit;
+}
+dropdown popover listview > row.activatable:selected,
+dropdown popover listview > row.activatable:selected:hover,
+stacksidebar row:selected:hover:dir(ltr),
+stacksidebar row:selected:hover:dir(rtl),
+.navigation-sidebar > row:hover:not(:disabled),
+.navigation-sidebar > row:selected:hover:not(:disabled),
+filechooser gridview > child:hover:not(:disabled),
+filechooser gridview > child:selected:hover:not(:disabled),
+notebook > header > tabs > tab.reorderable-page:hover:not(:disabled),
+notebook > header > tabs > tab.reorderable-page:checked:hover:not(:disabled),
+windowcontrols button:hover:not(:disabled) {
+  background: @amber;
+  color: @ink;
+  box-shadow: none;
+}
+windowcontrols button:hover:not(:disabled) > image {
+  background: transparent;
+  color: inherit;
+}
+
 button.suggested-action:not(:disabled), button.destructive-action:not(:disabled) {
   background: @amber;
   color: @ink;

@@ -103,7 +103,7 @@ combobox button.combo { min-height: 22px; padding: 3px 4px; }
 button.default:not(:disabled), button.suggested-action:not(:disabled) {
   border-color: @grid_amber;
 }
-button.destructive-action:not(:disabled):not(:active):not(:checked) { color: @grid_error; }
+button.destructive-action:not(:disabled):not(:hover):not(:active):not(:checked) { color: @grid_error; }
 
 combobox button arrow {
   min-width: 16px;
@@ -193,8 +193,6 @@ treeview.view header button:not(:hover):not(:active):not(:disabled) {
 paned > separator { min-width: 4px; min-height: 4px; }
 paned > separator:hover { background-color: @grid_amber; }
 statusbar { padding: 3px 6px; background-color: @grid_bezel; }
-
-row:hover, treeview.view:hover, iconview.view:hover { background-color: @grid_hover; }
 
 .view, treeview.view, textview text, list, iconview {
   background-color: @theme_base_color;
@@ -423,10 +421,6 @@ XfdesktopIconView.view.label:selected:backdrop {
 @import url("../common.css");
 @import url("../xfce-panel/panel.css");
 combobox button.combo arrow:not(:disabled) { color: inherit; }
-treeview.view:hover:not(:selected), iconview.view:hover:not(:selected) {
-  background-color: #402c00;
-  color: @amber;
-}
 spinbutton > entry { border: 0; box-shadow: none; }
 button.suggested-action:not(:disabled) {
   background: @amber;
