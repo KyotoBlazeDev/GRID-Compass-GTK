@@ -1,0 +1,47 @@
+# GRiD Compass 1101
+title-text: ""
+desktop-image: "startup.png"
+desktop-image-scale-method: "fitheight"
+desktop-image-h-align: "center"
+desktop-image-v-align: "center"
+desktop-color: "#000000"
+terminal-font: "Compass 1101 Regular 20"
+terminal-left: "5%"
+terminal-top: "5%"
+terminal-width: "90%"
+terminal-height: "90%"
+
++ boot_menu {
+  left = 17%
+  top = 73%
+  width = 66%
+  height = 22%
+  menu_pixmap_style = "panel_*.png"
+  item_font = "Compass 1101 Regular 20"
+  selected_item_font = "Compass 1101 Regular 20"
+  item_color = "#f6a900"
+  selected_item_color = "#000000"
+  selected_item_pixmap_style = "select_*.png"
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 12
+  item_height = 28
+  item_spacing = 3
+  item_padding = 0
+  scrollbar = true
+  scrollbar_width = 4
+  scrollbar_thumb = "thumb_*.png"
+  scrollbar_frame = "track_*.png"
+}
+
++ label {
+  id = "__timeout__"
+  left = 100%-18
+  top = 100%-18
+  width = 18
+  height = 18
+  align = "right"
+  color = "#f6a900"
+  font = "Compass Activity Regular 18"
+  text = "%d"
+}

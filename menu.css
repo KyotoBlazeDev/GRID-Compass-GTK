@@ -1,0 +1,26 @@
+* { font-size: 20px; }
+#frame { border: 2px solid @amber; }
+#rule { background: @amber; }
+#chosen, #file {
+  background: transparent;
+  color: @amber;
+  padding: 0 6px 0 8px;
+  margin: 0;
+  min-height: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  transition: none;
+}
+#chosen { background: transparent; color: @ink; }
+#chosen label, #file label, #file:hover label { color: inherit; }
+#gallery { padding: 30px; }
+#accept, #accept:hover, #accept:focus {
+  background: transparent;
+  min-height: 0;
+  border: none;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+}
+#strip { background: @amber; }
