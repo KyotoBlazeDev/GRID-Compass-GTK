@@ -19,7 +19,11 @@ not disk I/O or OS boot progress.
 
 Run `./preview.sh` from this folder. The preview boots a temporary
 standalone EFI image in QEMU with no network or host disks attached.
-The demo entries are placeholders. Close QEMU to exit.
+The demo entries display their names. Use the arrow keys to select an
+entry and Enter to confirm it.
+Press Enter again to return to the menu. Close QEMU to exit.
+If the countdown selects the default entry, one Enter returns from its
+confirmation to the menu with the countdown stopped.
 
 Dependencies on Debian include grub-common, grub-efi-amd64-bin,
 qemu-system-x86, and ovmf. Set GRUB_MODULES to the x86_64-efi module

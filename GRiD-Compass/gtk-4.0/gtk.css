@@ -91,8 +91,6 @@ scale value, expander > title, dropdown arrow, notebook > header > tabs > arrow 
 /* Replace the native image used for one-sided tick marks. */
 scale.horizontal.marks-after:not(.marks-before) > trough > slider:not(:disabled),
 scale.horizontal.marks-before:not(.marks-after) > trough > slider:not(:disabled) {
-  background: @grid_control;
-  border: 1px solid @grid_amber;
   min-width: 12px;
   min-height: 18px;
   margin: -8px -6px;
@@ -185,6 +183,12 @@ window.background spinbutton.horizontal:not(.vertical) > button.image-button:not
 spinbutton.vertical > button:hover:not(:disabled) {
   background: @amber;
   color: @ink;
+}
+window.background spinbutton.horizontal:not(.vertical) > button.image-button:not(.flat):active:not(:disabled),
+spinbutton.vertical > button:active:not(:disabled) {
+  background: @amber;
+  color: @ink;
+  box-shadow: inset 0 0 0 1px @ink;
 }
 window.background spinbutton.horizontal:not(.vertical):focus-within,
 spinbutton.vertical:focus-within { outline: 1px solid @amber; outline-offset: -2px; }

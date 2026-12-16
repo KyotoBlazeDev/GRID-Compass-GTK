@@ -280,7 +280,11 @@ button:checked progressbar trough, button:checked levelbar trough {
 scale.horizontal { padding: 4px 7px; }
 scale.vertical { padding: 7px 4px; }
 
-scale highlight { background-color: @grid_amber; }
+scale highlight {
+  background: @grid_amber;
+  border-color: @grid_amber;
+  box-shadow: none;
+}
 scale highlight:disabled { background-color: @grid_edge; }
 
 scale slider {
@@ -296,8 +300,6 @@ scale slider {
 scale.horizontal slider { margin: -4px 0; }
 scale.vertical slider { margin: 0 -4px; }
 
-scale slider:hover { background-color: @grid_hover; }
-scale slider:active { background-color: @theme_selected_bg_color; }
 scale slider:disabled { border-color: @grid_edge; }
 
 /* Xfce brightness and volume scales sit inside a highlighted menu row. */

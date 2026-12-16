@@ -55,7 +55,15 @@ button:focus, button.flat:focus, toolbar button:focus {
 }
 switch:checked { background: @amber; }
 switch:checked slider { background: @ink; }
-scale slider:hover { background: @amber; }
+scale trough > slider:hover:not(:disabled) { background: @amber; }
+scale trough > slider:active:not(:disabled) {
+  background: @amber;
+  box-shadow: inset 0 0 0 1px @ink;
+}
+checkbutton:hover > check:not(:disabled), checkbutton:hover > radio:not(:disabled),
+radiobutton:hover > radio:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
 
 /* The file form's selection strip has a black notch at its upper left. */
 list > row.activatable:selected, list > row:selected, listview > row:selected, columnview row:selected, notebook > header tabs > tab:checked:not(:disabled),
@@ -79,6 +87,9 @@ button.destructive-action:hover:not(:disabled), button.suggested-action:hover:no
   border-color: @amber;
   color: @ink;
   box-shadow: none;
+}
+button:active:not(:disabled), toolbar button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px @ink;
 }
 button:hover arrow, button:active arrow, button:checked arrow,
 button:hover image, button:checked image, button:active image,

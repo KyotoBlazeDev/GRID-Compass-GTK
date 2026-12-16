@@ -13,14 +13,20 @@
   transition: none;
 }
 #chosen { background: transparent; color: @ink; }
-#chosen label, #file label, #file:hover label { color: inherit; }
+#file:hover, #chosen:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#file:active { background: @amber; color: @ink; }
+#chosen:active { background: @ink; color: @amber; }
 #gallery { padding: 30px; }
-#accept, #accept:hover, #accept:focus {
-  background: transparent;
+#accept {
+  background: @ink;
   min-height: 0;
   border: none;
   padding: 0;
   outline: none;
   box-shadow: none;
 }
+#accept:hover > image, #accept:hover > picture { opacity: 0.85; }
+#accept:active > image, #accept:active > picture { opacity: 0.65; }
 #strip { background: @amber; }

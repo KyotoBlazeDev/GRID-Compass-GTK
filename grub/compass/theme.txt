@@ -6,10 +6,11 @@ desktop-image-h-align: "center"
 desktop-image-v-align: "center"
 desktop-color: "#000000"
 terminal-font: "Compass 1101 Regular 20"
-terminal-left: "5%"
-terminal-top: "5%"
-terminal-width: "90%"
-terminal-height: "90%"
+# Cover the full framebuffer when GRUB switches from the menu to its terminal.
+terminal-left: "0%"
+terminal-top: "0%"
+terminal-width: "100%"
+terminal-height: "100%"
 
 + boot_menu {
   left = 17%

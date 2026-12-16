@@ -91,6 +91,8 @@ pages = {}
 current = 'subjects'
 file_index = 0
 file_kind = ''
+help_return_page = 'subjects'
+boot_timer = 0
 
 
 class FileForm(Gtk.Fixed):
@@ -140,11 +142,13 @@ class FileForm(Gtk.Fixed):
             for i, (title, kind) in enumerate(rows):
                 text = title.ljust(48-len(kind)) + kind if kind else title
                 button = self.place(Gtk.Button(label=text), x, 36+10*i, width, 10, 'file')
+                button.set_property('focusable' if four else 'can-focus', False)
                 button.get_child().set_xalign(0)
                 button.connect('clicked', self.click_row, i)
                 self.buttons.append(button)
         # The footer uses the ROM's own character spacing and CODE key legend.
         self.footer = self.place(Gtk.Button(), 0, 219, 320, 21, 'accept')
+        self.footer.set_property('focusable' if four else 'can-focus', False)
         self.footer.connect('clicked', lambda *_: confirm())
         self.message()
         pages[name] = self
@@ -213,6 +217,10 @@ def show_form(name):
 
 
 def main_menu(*_):
+    global boot_timer
+    if boot_timer:
+        GLib.source_remove(boot_timer)
+        boot_timer = 0
     for name in ('subjects', 'files'):
         pages[name].choose(-1)
     show_form('subjects')
@@ -241,11 +249,14 @@ def confirm():
 
 
 def boot():
+    global boot_timer
     stack.set_visible_child_name('boot')
-    GLib.timeout_add(2400, finish_boot)
+    boot_timer = GLib.timeout_add(2400, finish_boot)
 
 
 def finish_boot():
+    global boot_timer
+    boot_timer = 0
     if stack.get_visible_child_name() == 'boot':
         main_menu()
     return False
@@ -254,13 +265,16 @@ def finish_boot():
 back.connect('clicked', main_menu)
 
 
-def key(code):
+def key(code, modifiers):
+    global help_return_page
     page = stack.get_visible_child_name()
     form = pages[current]
     if page == 'boot':
         main_menu()
     elif code == Gdk.KEY_Escape:
-        if page == 'help' or form.error:
+        if page == 'help':
+            stack.set_visible_child_name(help_return_page)
+        elif form.error:
             show_form(current)
         elif page == 'gallery':
             show_form('password')
@@ -269,7 +283,9 @@ def key(code):
     elif code == Gdk.KEY_F2:
         boot()
     elif code == Gdk.KEY_F1 or (page in pages and code == Gdk.KEY_question):
-        stack.set_visible_child_name('help')
+        if page != 'help':
+            help_return_page = page
+            stack.set_visible_child_name('help')
     elif code == Gdk.KEY_F3:
         main_menu()
         pages[current].message(True)
@@ -278,7 +294,8 @@ def key(code):
     elif code in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_space):
         confirm()
     elif form.buttons and code in (Gdk.KEY_Down, Gdk.KEY_Up, Gdk.KEY_Tab, Gdk.KEY_ISO_Left_Tab):
-        step = 1 if code in (Gdk.KEY_Down, Gdk.KEY_Tab) else -1
+        reverse_tab = code == Gdk.KEY_Tab and modifiers & Gdk.ModifierType.SHIFT_MASK
+        step = 1 if code in (Gdk.KEY_Down, Gdk.KEY_Tab) and not reverse_tab else -1
         form.choose((form.index+1+step) % (len(form.buttons)+1) - 1)
     else:
         return False
@@ -296,10 +313,10 @@ def tick():
 if four:
     controller = Gtk.EventControllerKey()
     controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
-    controller.connect('key-pressed', lambda _, code, *rest: key(code))
+    controller.connect('key-pressed', lambda _, code, scan, state: key(code, state))
     win.add_controller(controller)
 else:
-    win.connect('key-press-event', lambda _, event: key(event.keyval))
+    win.connect('key-press-event', lambda _, event: key(event.keyval, event.state))
     win.show_all()
 tick()
 GLib.timeout_add_seconds(1, tick)
